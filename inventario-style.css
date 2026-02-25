@@ -1,0 +1,266 @@
+:root {
+  --gold: #d4af37;
+  --flame: #ff5722;
+  --dark: #0c0c0c;
+  --card-bg: #1a1a1a;
+  --danger: #ff4b2b;
+  --warning: #ffb400;
+  --success: #2ecc71;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: var(--dark);
+  color: white;
+  font-family: "Montserrat", sans-serif;
+}
+
+.nav-simple {
+  background: #000;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 3px solid var(--flame);
+}
+.back-link {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* DASHBOARD */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--card-bg);
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #333;
+}
+.stat-card span {
+  font-size: 0.7rem;
+  color: #888;
+  font-weight: bold;
+}
+.stat-card h2 {
+  color: var(--gold);
+  margin-top: 5px;
+}
+.alert-card h2 {
+  color: var(--danger);
+}
+
+/* BOTÓN COMPRAS */
+.btn-purchase {
+  width: 100%;
+  padding: 15px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+.btn-purchase:hover {
+  background: #2980b9;
+}
+
+/* PANEL ADMIN */
+.card {
+  background: #111;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #333;
+  margin-bottom: 20px;
+}
+.section-title {
+  font-family: "Bebas Neue";
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.form-grid input,
+.form-grid select {
+  background: #222;
+  border: 1px solid #444;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+}
+.btn-primary {
+  background: var(--gold);
+  border: none;
+  font-weight: 800;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* LISTADO */
+.inv-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  border-left: 5px solid #444;
+}
+.status-danger {
+  border-left-color: var(--danger);
+}
+.status-warning {
+  border-left-color: var(--warning);
+}
+.status-ok {
+  border-left-color: var(--success);
+}
+
+.info strong {
+  display: block;
+  font-size: 1rem;
+}
+.info small {
+  color: #666;
+  font-size: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-step {
+  background: #000;
+  border: 1px solid #333;
+  color: white;
+  width: 25px;
+  height: 25px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.stock-num {
+  font-weight: bold;
+  min-width: 25px;
+  text-align: center;
+}
+.btn-edit {
+  color: var(--gold);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn-delete {
+  color: var(--danger);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  padding: 20px;
+}
+.modal-content {
+  background: white;
+  color: black;
+  max-width: 450px;
+  margin: 40px auto;
+  padding: 25px;
+  border-radius: 15px;
+  position: relative;
+}
+.purchase-item {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+  font-size: 0.9rem;
+}
+.purchase-item strong {
+  color: var(--danger);
+}
+.btn-print {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #2ecc71;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+}
+
+.btn-save {
+  width: 100%;
+  padding: 18px;
+  background: var(--success);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media print {
+  .nav-simple,
+  .dashboard-cards,
+  .admin-panel,
+  .search-container,
+  .inventory-grid,
+  .actions-footer,
+  .btn-print,
+  .close {
+    display: none !important;
+  }
+  .modal {
+    position: relative;
+    display: block;
+    background: white;
+  }
+  .modal-content {
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+}

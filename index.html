@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Los Compadres | Gestión</title>
+    <link rel="stylesheet" href="inventario-style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="nav-simple">
+      <h1>GESTIÓN DE INVENTARIO</h1>
+    </nav>
+
+    <main class="container">
+      <div class="dashboard-cards">
+        <div class="stat-card">
+          <span>VALOR TOTAL STOCK</span>
+          <h2 id="total-valor">$0.00</h2>
+        </div>
+        <div class="stat-card alert-card">
+          <span>POR COMPRAR</span>
+          <h2 id="items-alerta">0</h2>
+        </div>
+      </div>
+
+      <button class="btn-purchase" onclick="generarListaCompras()">
+        🛒 GENERAR LISTA DE MANDADO
+      </button>
+
+      <section class="admin-panel card">
+        <h3 class="section-title">📦 AGREGAR / EDITAR INSUMO</h3>
+        <div class="form-grid">
+          <input type="hidden" id="edit-id" />
+          <input
+            type="text"
+            id="form-nombre"
+            placeholder="Nombre (ej. Asada)"
+          />
+          <input
+            type="number"
+            id="form-costo"
+            placeholder="Costo Unitario ($)"
+          />
+          <input type="number" id="form-stock" placeholder="Stock Inicial" />
+          <input
+            type="number"
+            id="form-min"
+            placeholder="Mínimo de seguridad"
+          />
+          <select id="form-unidad">
+            <option value="kg">Kilogramos (kg)</option>
+            <option value="pza">Piezas (pza)</option>
+            <option value="litro">Litros (L)</option>
+            <option value="caja">Cajas</option>
+          </select>
+          <button
+            id="btn-add"
+            class="btn-primary"
+            onclick="agregarOEditarProducto()"
+          >
+            GUARDAR PRODUCTO
+          </button>
+        </div>
+      </section>
+
+      <div id="listado-general" class="inventory-grid"></div>
+
+      <div class="actions-footer">
+        <button class="btn-save" onclick="guardarEnMemoria()">
+          💾 GUARDAR CAMBIOS
+        </button>
+      </div>
+    </main>
+
+    <div id="modal-compras" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h2 class="section-title" style="color: black">📋 LISTA DE COMPRAS</h2>
+        <p style="color: #666; font-size: 0.8rem; margin-bottom: 15px">
+          Sugerencia para surtir stock ideal:
+        </p>
+        <div id="lista-compras-cuerpo"></div>
+        <button class="btn-print" onclick="window.print()">
+          🖨️ IMPRIMIR LISTA
+        </button>
+      </div>
+    </div>
+
+    <script src="inventario-logic.js"></script>
+  </body>
+</html>
